@@ -70,8 +70,8 @@ D=idm.test.local; IDM=https://$D:9443
 python3 -I "$here/render.py" "$kanidm_repo/config/server.toml" "$work/server.toml" \
   fs/kanidm/domain=$D 'fs/kanidm/tls-key#file=/run/secrets/fs-kanidm-key' \
   --sub 'origin = "https://idm.test.local" => origin = "https://idm.test.local:9443"' \
-  --sub '/etc/kanidmd/tls/chain.pem => /run/secrets/fs-kanidm-chain' --sub '/srv/freesynergy/kanidm/kanidm.db => /data/kanidm.db' \
-  --sub '/srv/freesynergy/kanidm/backups/ => /data/backups/'
+  --sub '/etc/fs-kanidm/tls/chain.pem => /run/secrets/fs-kanidm-chain' --sub '/var/lib/fs-kanidm/kanidm.db => /data/kanidm.db' \
+  --sub '/var/lib/fs-kanidm/backups/ => /data/backups/'
 python3 -I "$here/render.py" "$zentinel_repo/config/zentinel.kdl" "$work/zentinel.kdl" \
   fs/kanidm/domain=$D 'fs/zentinel/tls-key#file=/run/secrets/fs-zentinel-key' \
   --sub '0.0.0.0:443 => 0.0.0.0:9443' --sub '/etc/zentinel/tls/fullchain.pem => /run/secrets/fs-zentinel-chain'
