@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Render a config template for the LOCAL TEST: replace ${vault:...} placeholders with non-secret test values.
+"""Render a config template for the LOCAL TEST: replace ${vault:...} placeholders with non-secret test values
+and ${service:...} placeholders with the values of service.toml (one level above the template).
 Usage: render.py <template> <out> [key=value ...]   (key = vault path, e.g. fs/kanidm/domain)
 Secrets are never rendered here: `#file` placeholders must be given as paths of files that the test creates at run time.
 Extra `--sub "OLD => NEW"` arguments replace literal text afterwards (test-only overrides such as ports); they are printed."""
+import pathlib
 import re
 import sys
+import tomllib
 
 args = sys.argv[1:]
 tpl, out = args[0], args[1]
@@ -27,6 +30,16 @@ def repl(m):
     return vals[key]
 
 
+service = tomllib.loads((pathlib.Path(tpl).resolve().parent.parent / "service.toml").read_text(encoding="utf-8"))["service"]
+
+
+def repl_service(m):
+    if m.group(1) not in service:
+        sys.exit(f"render: no key {m.group(1)} in service.toml")
+    return service[m.group(1)]
+
+
+text = re.sub(r"\$\{service:([a-z_]+)\}", repl_service, text)
 text = re.sub(r"\$\{vault:([A-Za-z][A-Za-z0-9_./#-]*)\}", repl, text)
 for k, v in subs:
     if k not in text:

@@ -1,5 +1,6 @@
 # FreeSynergy.Kanidm: public default configuration (Kanidm server.toml, version 2).
-# TEMPLATE: ${vault:...} placeholders are replaced from the vault (ADR 0067) when the file is rendered on the server.
+# TEMPLATE: ${vault:...} placeholders are replaced from the vault (ADR 0067) and ${service:...} placeholders from service.toml
+# (the one place of the paths and names) when the file is rendered on the server.
 # No secret value is ever stored in this repository (ADR 0054).
 version = "2"
 
@@ -12,11 +13,11 @@ bindaddress = "127.0.0.1:8443"
 # Read-only LDAPS is off by default; enable only if a program needs it.
 # ldapbindaddress = "127.0.0.1:3636"
 
-db_path = "/srv/freesynergy/kanidm/kanidm.db"
+db_path = "${service:state_dir}/kanidm.db"
 db_fs_type = "other"
 
 # Kanidm always speaks TLS. The key file is written by the vault to the path below; the certificate chain is public.
-tls_chain = "/etc/kanidmd/tls/chain.pem"
+tls_chain = "${service:tls_dir}/chain.pem"
 tls_key = "${vault:fs/kanidm/tls-key#file}"
 
 log_level = "info"
@@ -26,6 +27,6 @@ log_level = "info"
 x-forward-for = ["127.0.0.1"]
 
 [online_backup]
-path = "/srv/freesynergy/kanidm/backups/"
+path = "${service:state_dir}/backups/"
 schedule = "00 22 * * *"
 versions = 7
