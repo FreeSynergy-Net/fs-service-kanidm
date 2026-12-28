@@ -1,16 +1,18 @@
 # FreeSynergy.Kanidm: where the installed service lives (data, one place; nothing of this is typed a second time).
 # Read as data by the OS family part (the unit and the sysusers file) from the installed package, and by the config
 # template `config/server.toml` through its `${service:<key>}` placeholders. No secret is in this file (ADR 0054).
-# Paths are those of the upstream build profile `release_debian` (mirror.toml).
+# Names and roots are DERIVED by the OS part from the module name (user and group fs-<module>, state /var/lib/<service>, config and tls
+# /etc/<service>, static /usr/share/<service>); this file only states them and the part refuses a value that differs (rows A3 + A4 on fs-os-unix c8-service-files).
+# The upstream build profile `release_debian` compiles /etc/kanidmd and /usr/share/kanidmd/static: the build profile of our mirror must carry these paths (card).
 
 [service]
-user = "kanidmd"
-group = "kanidmd"
+user = "fs-kanidm"
+group = "fs-kanidm"
 # The rendered server configuration (from config/server.toml with the vault values).
-config_path = "/etc/kanidmd/server.toml"
+config_path = "/etc/fs-kanidm/server.toml"
 # The certificate chain (public) lives here; the vault writes the TLS key file into this directory.
-tls_dir = "/etc/kanidmd/tls"
+tls_dir = "/etc/fs-kanidm/tls"
 # The database and the online backups (the backup directory is `<state_dir>/backups`).
-state_dir = "/srv/freesynergy/kanidm"
+state_dir = "/var/lib/fs-kanidm"
 # The static web files of the upstream package.
-static_dir = "/usr/share/kanidmd/static"
+static_dir = "/usr/share/fs-kanidm/static"
