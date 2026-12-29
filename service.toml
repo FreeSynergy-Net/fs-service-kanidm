@@ -2,7 +2,7 @@
 # Read as data by the OS family part (the unit and the sysusers file) from the installed package, and by the config
 # template `config/server.toml` through its `${service:<key>}` placeholders. No secret is in this file (ADR 0054).
 # Names and roots are DERIVED by the OS part from the module name (user and group fs-<module>, state /var/lib/<service>, config and tls
-# /etc/<service>, static /usr/share/<service>); this file only states them and the part refuses a value that differs (rows A3 + A4 on fs-os-unix c8-service-files).
+# /etc/<service>, static /usr/share/<service>); this file only states them and the part (the service files of fs-os-unix) refuses a value that differs, and refuses names such as root.
 # The upstream build profile `release_debian` compiles /etc/kanidmd and /usr/share/kanidmd/static: the build profile of our mirror must carry these paths (card).
 
 [service]
