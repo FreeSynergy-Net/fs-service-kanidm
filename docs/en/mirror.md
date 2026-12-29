@@ -3,7 +3,7 @@
 Kanidm publishes no signed packages (checked 2026-11-13): GitHub releases carry no files, the tag `v1.12.1` and its commit are unsigned, the containers are unsigned, and the Debian PPA is community-made and still at 1.11.2. So FreeSynergy builds from source (ADR 0068, "built only where a format is missing"):
 
 1. `mirror.toml` pins the release tag and the **commit SHA**. The workflow stops unless the upstream tag still points to exactly that commit.
-2. GitHub Actions builds the binaries (profile `release_debian`) and the source tarball of the same version (Kanidm is MPL-2.0: the source travels with the binary), plus an SBOM.
+2. GitHub Actions builds the binaries (our profile `build/fs-kanidm.toml`: the upstream `release_debian` with the paths of `service.toml`) and the source tarball of the same version (Kanidm is MPL-2.0: the source travels with the binary), plus an SBOM.
 3. Every file gets an OpenPGP signature (`.asc`) from the FreeSynergy release key, `SHA256SUMS.txt` lists the files, and GitHub adds build provenance.
 
 Check a release yourself:

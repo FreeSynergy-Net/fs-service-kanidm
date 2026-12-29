@@ -3,7 +3,7 @@
 # template `config/server.toml` through its `${service:<key>}` placeholders. No secret is in this file (ADR 0054).
 # Names and roots are DERIVED by the OS part from the module name (user and group fs-<module>, state /var/lib/<service>, config and tls
 # /etc/<service>, static /usr/share/<service>); this file only states them and the part (the service files of fs-os-unix) refuses a value that differs, and refuses names such as root.
-# The upstream build profile `release_debian` compiles /etc/kanidmd and /usr/share/kanidmd/static: the build profile of our mirror must carry these paths (card).
+# The mirror builds with our own profile `build/fs-kanidm.toml` (the upstream `release_debian` with these paths); see the CHECKLIST.
 
 [service]
 user = "fs-kanidm"

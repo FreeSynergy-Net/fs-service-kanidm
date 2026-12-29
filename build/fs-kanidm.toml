@@ -1,0 +1,12 @@
+# Build profile of the FreeSynergy mirror of Kanidm (read by the upstream build as KANIDM_BUILD_PROFILE; upstream source stays unchanged: this file lives in OUR repo and the workflow points at it).
+# It is the upstream profile `release_debian` with the server paths of `service.toml` (names derived from the module name: /etc/fs-kanidm, /usr/share/fs-kanidm). Client and resolver paths stay as upstream has them.
+# Keep this file in step with `service.toml` (a check that compares them is a card in the CHECKLIST).
+
+server_admin_bind_path = "/run/fs-kanidm/sock"
+server_ui_pkg_path = "/usr/share/fs-kanidm/static"
+server_config_path = "/etc/fs-kanidm/server.toml"
+server_migration_path = "/etc/kanidm/migrations.d"
+client_config_path = "/etc/kanidm/config"
+resolver_config_path = "/etc/kanidm/unixd"
+resolver_service_account_token_path = "/etc/kanidm/token"
+resolver_unix_shell_path = "/bin/bash"

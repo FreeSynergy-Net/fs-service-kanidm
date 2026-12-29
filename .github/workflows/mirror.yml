@@ -125,12 +125,12 @@ jobs:
         run: |
           set -euo pipefail
           t=src/target/release; s=stage
-          install -d "$s/usr/sbin" "$s/usr/bin" "$s/usr/lib/security" "$s/usr/share/kanidmd"
+          install -d "$s/usr/sbin" "$s/usr/bin" "$s/usr/lib/security" "$s/usr/share/fs-kanidm"
           install -m755 "$t/kanidmd" "$t/kanidm_unixd" "$t/kanidm_unixd_tasks" "$s/usr/sbin/"
           install -m755 "$t/kanidm" "$t/kanidm-unix" "$t/kanidm_ssh_authorizedkeys" "$t/kanidm_ssh_authorizedkeys_direct" "$s/usr/bin/"
           install -m644 "$t/libpam_kanidm.so" "$s/usr/lib/security/pam_kanidm.so"
           install -m644 "$t/libnss_kanidm.so" "$s/usr/lib/libnss_kanidm.so.2"
-          cp -r src/server/core/static "$s/usr/share/kanidmd/static"
+          cp -r src/server/core/static "$s/usr/share/fs-kanidm/static"
           tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@"$(git -C src log -1 --format=%ct)" -C "$s" -czf "dist/kanidm-$V-linux-x86_64.tar.gz" .
       - uses: FreeSynergy-Net/fs-tool-release/actions/sbom@7cfb2298bd4bcdb13f92c3651bfc8377fc30c7ed # v0.0.18 (9eed5c9) (pinned: these actions run next to the signing key). Update: review the fs-release diff, then bump this SHA in all three mirror repos.
         with:

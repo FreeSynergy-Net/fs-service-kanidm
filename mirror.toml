@@ -28,7 +28,7 @@ check = "tag-resolves-to-pinned-commit"
 
 [build]
 where = "GitHub Actions, .github/workflows/mirror.yml (never on a developer machine)"
-profile = "release_debian"            # KANIDM_BUILD_PROFILE: paths for a Debian 13 package (/etc/kanidmd, /usr/share/kanidmd/static)
+profile = "../../../build/fs-kanidm"   # KANIDM_BUILD_PROFILE: the build script reads `./<profile>.toml` from libs/profiles of the checkout in `src/`, so this is our file `build/fs-kanidm.toml` (the upstream `release_debian` with our server paths)
 fork = "FreeSynergy/kanidm"           # build-only fork (ADR 0015); no changes; fixes go upstream
 targets = ["x86_64-unknown-linux-gnu"]
 
